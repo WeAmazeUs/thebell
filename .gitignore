@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+data/
+secrets/*
+!secrets/.gitkeep
+coverage/
+.DS_Store
+*.log

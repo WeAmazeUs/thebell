@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model GoogleToken {
+  id           String   @id
+  accessToken  String
+  refreshToken String
+  expiryDate   DateTime
+  scope        String?
+  updatedAt    DateTime @updatedAt
+}
+
+model OauthState {
+  state     String   @id
+  expiresAt DateTime
+}
+
+model Device {
+  id        String   @id
+  name      String
+  type      String
+  traits    String
+  status    String   @default("UNKNOWN")
+  updatedAt DateTime @updatedAt
+  events    Event[]
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  deviceId  String
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  type      String
+  rawType   String
+  timestamp DateTime
+  payload   String
+  createdAt DateTime @default(now())
+
+  @@index([timestamp])
+  @@index([deviceId])
+}

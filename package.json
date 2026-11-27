@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "thebell",
+  "description": "Nest doorbell dashboard. The web UI can be hosted on GitHub Pages; the API runs at home.",
+  "scripts": {
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "test": "npm --prefix backend test",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
